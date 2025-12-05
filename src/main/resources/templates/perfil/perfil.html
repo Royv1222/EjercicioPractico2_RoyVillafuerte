@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head('Mi Perfil')}"></head>
+<body>
+<div th:replace="~{fragmentos/navbar :: navbar}"></div>
+
+<main class="container">
+  <h2>Mi Perfil</h2>
+  <div class="card">
+    <p><b>Nombre:</b> <span th:text="${usuario.nombre + ' ' + usuario.apellido}"></span></p>
+    <p><b>Email:</b> <span th:text="${usuario.email}"></span></p>
+    <p><b>Rol:</b> <span th:text="${usuario.rol.nombre}"></span></p>
+    <p><b>Activo:</b> <span th:text="${usuario.activo} ? 'Sí' : 'No'"></span></p>
+    <p><b>Fecha creación:</b> <span th:text="${usuario.fechaCreacion}"></span></p>
+  </div>
+</main>
+
+<div th:replace="~{fragmentos/footer :: footer}"></div>
+</body>
+</html>

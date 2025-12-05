@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<body th:fragment="footer">
+  <footer class="footer">
+    <div>© <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">2025</span> Plataforma</div>
+    <div class="muted">Plataforma academica</div>
+  </footer>
+</body>
+</html>

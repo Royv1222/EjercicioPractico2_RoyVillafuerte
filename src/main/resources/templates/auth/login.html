@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head('Login')}"></head>
+<body class="bg">
+  <div class="auth-card">
+    <h1>Iniciar sesión</h1>
+    <p class="muted">Bienvenido a la <b>plataforma</b> <b>academica</b></p>
+
+    <div class="alert ok" th:if="${param.logout}">Sesión cerrada.</div>
+    <div class="alert err" th:if="${param.error}">Credenciales inválidas o usuario inactivo.</div>
+
+    <form th:action="@{/login}" method="post" class="form">
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+      <label>Email</label>
+      <input name="email" type="email" placeholder="correo@dominio.com" required />
+
+      <label>Password</label>
+      <input name="password" type="password" placeholder="******" required />
+
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+
+    <p class="muted small">Por favor ingrese su correo y contraseña </p>
+  </div>
+</body>
+</html>

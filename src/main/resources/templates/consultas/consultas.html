@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head('Consultas Avanzadas')}"></head>
+<body>
+<div th:replace="~{fragmentos/navbar :: navbar}"></div>
+
+<main class="container">
+  <h2>Consultas Avanzadas (JPA/Hibernate)</h2>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>1) Buscar por Rol</h3>
+      <form th:action="@{/consultas}" method="get" class="form">
+        <select name="rol" required>
+          <option value="" disabled selected>-- Seleccione rol --</option>
+          <option th:each="r : ${roles}" th:value="${r.nombre}" th:text="${r.nombre}"></option>
+        </select>
+        <button class="btn" type="submit">Buscar</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>2) Buscar por Término (email/nombre/apellido)</h3>
+      <form th:action="@{/consultas}" method="get" class="form">
+        <input name="q" placeholder="Ej: ana o @correo.com" required />
+        <button class="btn" type="submit">Buscar</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>3) Buscar por Rango de Fechas (creación)</h3>
+      <form th:action="@{/consultas}" method="get" class="form">
+        <label>Desde</label>
+        <input type="date" name="desde" required/>
+        <label>Hasta</label>
+        <input type="date" name="hasta" required/>
+        <button class="btn" type="submit">Buscar</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Resultado</h3>
+      <p class="muted" th:if="${tipo}" th:text="${tipo}"></p>
+      <p class="muted" th:if="${resultado == null}">Ejecuta una consulta para ver resultados.</p>
+    </div>
+  </div>
+
+  <div class="card" th:if="${resultado != null}">
+    <table class="table">
+      <thead>
+      <tr>
+        <th>ID</th><th>Nombre</th><th>Email</th><th>Rol</th><th>Activo</th><th>Fecha</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="u : ${resultado}">
+        <td th:text="${u.id}"></td>
+        <td th:text="${u.nombre + ' ' + u.apellido}"></td>
+        <td th:text="${u.email}"></td>
+        <td th:text="${u.rol.nombre}"></td>
+        <td th:text="${u.activo} ? 'Sí' : 'No'"></td>
+        <td th:text="${u.fechaCreacion}"></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<div th:replace="~{fragmentos/footer :: footer}"></div>
+</body>
+</html>

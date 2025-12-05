@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<body th:fragment="navbar">
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        <div class="brand-title">Plataforma</div>
+        <div class="brand-sub">Bienvenido a la pagina academica</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a th:href="@{/}">Inicio</a>
+      <a th:href="@{/perfil}">Mi perfil</a>
+      <a th:href="@{/consultas}">Consultas</a>
+      <a th:href="@{/profesor/reportes}">Reportes</a>
+      <a th:href="@{/usuarios}">Usuarios</a>
+      <a th:href="@{/roles}">Roles</a>
+
+      <form th:action="@{/logout}" method="post" class="logout-form">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+        <button type="submit" class="btn btn-ghost">Salir</button>
+      </form>
+    </nav>
+  </header>
+</body>
+</html>

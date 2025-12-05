@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head('Acceso denegado')}"></head>
+<body class="bg">
+  <div class="auth-card">
+    <h1>403</h1>
+    <p class="muted">No tienes permisos para acceder a esta página.</p>
+    <a class="btn" th:href="@{/}">Volver al inicio</a>
+  </div>
+</body>
+</html>

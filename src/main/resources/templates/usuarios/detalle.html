@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head('Detalle Usuario')}"></head>
+<body>
+<div th:replace="~{fragmentos/navbar :: navbar}"></div>
+
+<main class="container">
+  <div class="page-head">
+    <h2>Detalle de Usuario</h2>
+    <div class="inline">
+      <a class="btn btn-ghost" th:href="@{/usuarios/{id}/editar(id=${usuario.id})}">Editar</a>
+      <a class="btn btn-ghost" th:href="@{/usuarios}">Volver</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <p><b>ID:</b> <span th:text="${usuario.id}"></span></p>
+    <p><b>Nombre:</b> <span th:text="${usuario.nombre}"></span></p>
+    <p><b>Apellido:</b> <span th:text="${usuario.apellido}"></span></p>
+    <p><b>Email:</b> <span th:text="${usuario.email}"></span></p>
+    <p><b>Rol:</b> <span th:text="${usuario.rol.nombre}"></span></p>
+    <p><b>Activo:</b> <span th:text="${usuario.activo} ? 'Sí' : 'No'"></span></p>
+    <p><b>Fecha creación:</b> <span th:text="${usuario.fechaCreacion}"></span></p>
+  </div>
+</main>
+
+<div th:replace="~{fragmentos/footer :: footer}"></div>
+</body>
+</html>

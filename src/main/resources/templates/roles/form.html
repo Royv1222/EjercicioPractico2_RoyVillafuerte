@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head('Formulario Rol')}"></head>
+<body>
+<div th:replace="~{fragmentos/navbar :: navbar}"></div>
+
+<main class="container">
+  <h2 th:text="${modo == 'crear'} ? 'Crear Rol' : 'Editar Rol'"></h2>
+
+  <div class="alert err" th:if="${error}" th:text="${error}"></div>
+
+  <div class="card">
+    <form th:action="${modo == 'crear'} ? @{/roles} : @{/roles/{id}(id=${rol.id})}"
+          method="post" class="form">
+
+      <label>Nombre (ADMIN / PROFESOR / ESTUDIANTE)</label>
+      <input type="text" name="nombre" th:value="${rol.nombre}" required />
+
+      <label>Descripción</label>
+      <input type="text" name="descripcion" th:value="${rol.descripcion}" />
+
+      <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+      <div class="buttons">
+        <button class="btn" type="submit">Guardar</button>
+        <a class="btn btn-ghost" th:href="@{/roles}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</main>
+
+<div th:replace="~{fragmentos/footer :: footer}"></div>
+</body>
+</html>
